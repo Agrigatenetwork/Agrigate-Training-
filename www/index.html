@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agrigate Network Kenya – Feed Production Training</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d2b">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f5,#0c1410);--paper:light-dark(#fff,#121d17);--ink:light-dark(#14211a,#e8f0ea);--mut:light-dark(#5a6d61,#9db1a4);--line:light-dark(#dbe4dd,#24342a);--g:#1f4d2b;--gd:#163b20;--gt:light-dark(#1f4d2b,#8fd19e);--g2:light-dark(#e8f0ea,#18261d);--gold:#e0a526}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:radial-gradient(120% 140% at 100% 0%,#2a6a3a 0%,var(--g) 45%,var(--gd) 100%);color:#f3f7f2;padding:26px 0 30px}
+.mast{display:flex;gap:18px;align-items:center}.mt{flex:1}
+.clogo{width:84px;height:84px;border-radius:14px;background:#fff;padding:4px;flex:none;object-fit:contain}
+.blogo{width:120px;height:120px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--gold)}
+.k{font:700 14px "Barlow Condensed";color:var(--gold);letter-spacing:.03em}
+h1{font-size:clamp(32px,5vw,54px)}
+header p{color:#cfe0d3;margin:8px 0 0;max-width:70ch}
+.hi{margin-top:16px;background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.hi b{color:var(--gold)}
+.stat{font:700 26px "Barlow Condensed";color:#fff}.stat small{font:500 14px Barlow;color:#cfe0d3;margin-left:6px}
+main{padding:30px 0 50px}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+.sec h2{font-size:clamp(26px,3.4vw,36px)}.sec span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001f}
+.top{padding:20px 20px 16px;background:linear-gradient(135deg,var(--ac) 0%,color-mix(in srgb,var(--ac) 55%,#14211a) 100%);color:#fff;position:relative;min-height:128px}
+.no{position:absolute;right:16px;top:6px;font:700 76px/1 "Barlow Condensed";opacity:.25}
+.tag{display:inline-block;background:#ffffff30;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.top h3{font-size:28px;margin-top:10px;max-width:85%}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{margin:0;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.bar{height:8px;border-radius:6px;background:var(--g2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--gt)}
+.go span{background:var(--g);color:#fff;border-radius:10px;padding:8px 14px}
+.badge{font-size:13px;font-weight:700;color:#1d7a3a}
+.how{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.how div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{display:block;font:700 20px "Barlow Condensed";color:var(--gt)}
+footer{background:var(--gd);color:#cfe0d3;padding:20px 0}
+.fw{display:flex;gap:14px;align-items:center}.fb{width:60px;height:60px;border-radius:50%}.fc{width:54px;height:54px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;margin-left:auto}
+.mg{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.mgb{font:700 16px Barlow,sans-serif;background:var(--gold);color:#14211a;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.mgb:hover{filter:brightness(1.07)}.sync{font-size:14px;color:#cfe0d3}
+.mgv{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
+.mgh{position:sticky;top:0;z-index:2;background:var(--gd);color:#f3f7f2;padding:14px 0}
+.mgh .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.mgh h2{font-size:28px;flex:1}
+.mgh button,.mgf select,.mgf input{font:600 15px Barlow,sans-serif;border-radius:10px;padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.mgh button{cursor:pointer}.mgh .gold{background:var(--gold);color:#14211a;border:0}
+.mgf{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.mgf input{flex:1;min-width:180px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.tile b{display:block;font:700 30px "Barlow Condensed";color:var(--gt)}.tile span{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table.rt{border-collapse:collapse;width:100%;font-size:15px}.rt th,.rt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.rt th{font:700 15px "Barlow Condensed";background:var(--g2);position:sticky;top:0}.rt tr.p{cursor:pointer}.rt tr.p:hover td{background:var(--g2)}
+.pb{display:inline-flex;align-items:center;gap:6px}.pb i{display:inline-block;width:56px;height:7px;border-radius:5px;background:var(--g2);overflow:hidden}.pb i s{display:block;height:100%;background:var(--ac,#1f4d2b)}
+.ok{color:#1d7a3a;font-weight:700}.nx{color:var(--mut)}.dt td{background:var(--bg);white-space:normal}.dt .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dt .grid2 div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.dt b{font-family:"Barlow Condensed";font-size:17px}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+@media(max-width:600px){.blogo{display:none}.clogo{width:64px;height:64px}.fc{display:none}}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<header><div class="wrap">
+ <div class="mast"><img class="clogo" src="icons/icon-192.png" alt="Agrigate Feed Milling Training logo" style="border-radius:50%!important;padding:0"><div class="mt">
+  <div class="k">AGRIGATE NETWORK KENYA LTD. · FEED PRODUCTION DEPARTMENT</div>
+  <h1>Feed Production Training</h1>
+  <p>All training programmes for the Thika Feed Mill in one place. Each chapter has an animated lesson, reading material and a test; your results are saved to your training record automatically.</p>
+ <div class="mg"><button type="button" id="instBtn" class="mgb" hidden>📲 Install app</button><button type="button" id="mgBtn" class="mgb ghostb">📊 Manager</button></div>
+ </div><img class="blogo" src="img/logo-badge.jpg" alt="Feed Production Department badge"></div>
+ <div class="hi" id="hi"></div>
+</div></header>
+<main><div class="wrap">
+ <div class="sec"><h2>Training programmes</h2><span id="cnt"></span></div>
+ <div class="grid" id="grid"></div>
+ <div class="how">
+  <div><b>1 · Sign in</b>Enter your name and Staff ID once. Your progress follows you to any phone or computer.</div>
+  <div><b>2 · Watch the lesson</b>Press Play on each chapter's animated lesson; turn on Voice to hear it.</div>
+  <div><b>3 · Read and test</b>Read the tabs, then take the chapter test. Pass mark 75 %.</div>
+  <div><b>4 · Final exam</b>After all chapters, take the programme's final exam – your result is saved automatically.</div>
+ </div>
+</div></main>
+<div id="mgv" class="mgv" hidden>
+ <div class="mgh"><div class="wrap"><h2>Management – Training results</h2><button type="button" id="mgCsv" class="gold" hidden>⬇ Summary CSV</button><button type="button" id="mgCsv2" class="gold" hidden>⬇ All attempts CSV</button><button type="button" id="mgClose">✕ Close</button></div></div>
+ <div class="wrap" id="mgBody" style="padding-bottom:40px"></div>
+</div>
+<footer><div class="wrap fw"><img class="fb" src="img/logo-badge.jpg" alt=""><div><b style="color:#fff">Feed Production Department</b><br>Agrigate Network Kenya Ltd. – Thika Feed Mill Division</div><img class="fc" src="img/logo-company.jpg" alt=""></div></footer>
+<script src="app-config.js"></script>
+<script src="programs.js"></script>
+<script src="agn-app.js"></script>
+<script src="chnames.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const P=window.PROGRAMS||[];let tot=0,done=0;
+document.getElementById("grid").innerHTML=P.map(p=>{
+ const R=get("agnk-"+p.id+"-res")||{};
+ const passed=Object.keys(R).filter(k=>k!=="exam"&&(R[k]||[]).some(r=>r.pass)).length;
+ const exam=(R.exam||[]).some(r=>r.pass);tot+=p.count;done+=Math.min(passed,p.count);
+ const pc=Math.round(100*Math.min(passed,p.count)/p.count);
+ return `<a class="card" href="${esc(p.path)}" style="--ac:${esc(p.accent)}"><div class="top"><div class="no">${p.no}</div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3></div>
+ <div class="body"><p>${esc(p.sub)}</p><div class="meta"><span><b>${p.count}</b> ${esc(p.unit)}</span><span>Final exam</span><span>For: <b>${esc(p.who)}</b></span></div>
+ <div class="bar"><i style="width:${pc}%"></i></div><div class="meta"><span>${passed?`<b>${passed}/${p.count}</b> passed`:"Not started"}</span>${exam?'<span class="badge">✓ Final exam passed</span>':""}</div>
+ <div class="go">${passed?"Continue":"Start"} <span>Open →</span></div></div></a>`}).join("");
+document.getElementById("cnt").textContent=P.length+" programmes";
+const me=get("agnk-me")||{};
+document.getElementById("hi").innerHTML=(me.nm?`<div>Welcome, <b>${esc(me.nm)}</b>${me.pos?" · "+esc(me.pos):""}</div>`:`<div>Open a programme to start.</div>`)+
+ `<div class="stat">${done}/${tot}<small>chapters passed</small></div><div class="stat">${P.length}<small>programmes</small></div>`;
+</script>
+<script>
+/* ---------- Management dashboard (Google Sheets) ---------- */
+let MG={rows:[],open:"",unsub:null,f:{prog:"",pos:"",q:""}};
+const $=id=>document.getElementById(id);
+try{localStorage.setItem("agnk-counts",JSON.stringify(Object.fromEntries(P.map(p=>[p.id,p.count]))))}catch(e){}
+function mgMsg(h){$("mgCsv").hidden=true;$("mgCsv2").hidden=true;$("mgBody").innerHTML=`<div class="msg">${h}</div>`}
+async function openMg(){
+ $("mgv").hidden=false;document.body.style.overflow="hidden";
+ if(!window.AGN||!AGN.on){mgMsg("<b>The Google Sheet is not connected yet.</b><p>Paste the Apps Script web app URL into app-config.js, then publish again.</p>");return}
+
+ const pin=sessionStorage.getItem("agn-pin");if(pin)return loadMg(pin);
+ $("mgBody").innerHTML=`<form class="msg" id="pinF" style="max-width:420px"><b>Manager PIN</b><p>Enter the manager PIN to see everyone's results.</p><input id="pinI" type="password" inputmode="numeric" autocomplete="off" style="font:18px Barlow;padding:10px 12px;border-radius:12px;border:1px solid var(--line);width:100%;box-sizing:border-box"><button class="mgb" style="margin-top:12px">Open dashboard</button><p id="pinE" style="color:#b42318"></p></form>`;
+ $("pinI").focus();$("pinF").onsubmit=e=>{e.preventDefault();loadMg($("pinI").value.trim())};
+}
+async function loadMg(pin){
+ mgMsg("Loading results from the Google Sheet…");
+ try{const r=await fetch(AGN.url+"?action=summary&pin="+encodeURIComponent(pin)).then(r=>r.json());
+  if(!r.ok){sessionStorage.removeItem("agn-pin");mgMsg("<b>"+(r.error==="pin"?"Wrong PIN.":"Could not load results.")+"</b><p>Close and try again.</p>");return}
+  sessionStorage.setItem("agn-pin",pin);MG.rows=r.users||[];MG.attempts=r.attempts||[];MG.rows.forEach((x,i)=>x._id=x.eid||String(i));renderMg();
+ }catch(e){mgMsg("<b>Could not reach the Google Sheet.</b><p>Check the internet connection and try again.</p>")}
+}
+function closeMg(){$("mgv").hidden=true;document.body.style.overflow=""}
+function pct(r){let d=0,t=0;P.forEach(p=>{const g=(r.progs||{})[p.id];t+=p.count;d+=Math.min(g&&+g.passed||0,p.count)});return t?Math.round(100*d/t):0}
+function filtered(){const f=MG.f,q=f.q.toLowerCase();return MG.rows.filter(r=>(!f.pos||r.pos===f.pos)&&(!f.prog||(r.progs||{})[f.prog])&&(!q||String(r.nm||"").toLowerCase().includes(q)||String(r.eid||"").toLowerCase().includes(q))).sort((a,b)=>String(a.nm||"").localeCompare(String(b.nm||"")))}
+function chName(pid,k){const c=(window.CH_NAMES||{})[pid+"/"+k];return c||k}
+function renderMg(){
+ const rows=filtered(),f=MG.f;
+ const poss=[...new Set(MG.rows.map(r=>String(r.pos||"")).filter(Boolean))].sort();
+ const exams=MG.rows.reduce((n,r)=>n+P.filter(p=>{const g=(r.progs||{})[p.id];return g&&g.ex&&g.ex.pass}).length,0);
+ const avg=MG.rows.length?Math.round(MG.rows.reduce((n,r)=>n+pct(r),0)/MG.rows.length):0;
+ const act7=MG.rows.filter(r=>r.updated&&Date.now()-Date.parse(r.updated)<7*864e5).length;
+ const cell=(r,p)=>{const g=(r.progs||{})[p.id];if(!g)return `<td class="nx">–</td>`;const n=Math.min(+g.passed||0,p.count),w=Math.round(100*n/p.count);
+  return `<td><span class="pb" style="--ac:${esc(p.accent)}"><i><s style="width:${w}%"></s></i>${n}/${p.count}</span>${g.ex&&g.ex.pass?` <span class="ok" title="Final exam passed">✓ ${+g.ex.best||0}%</span>`:g.ex?` <span class="nx" title="Final exam not passed yet">${+g.ex.best||0}%</span>`:""}</td>`};
+ const det=r=>`<tr class="dt"><td colspan="${P.length+5}"><div class="grid2">${P.map(p=>{const g=(r.progs||{})[p.id];if(!g)return "";
+  const chs=Object.entries(g.ch||{}).map(([k,v])=>`${esc(chName(p.id,k))}: ${+v.best||0}% ${v.pass?'<span class="ok">✓</span>':'✗'} (${+v.att||0}×)`).join("<br>");
+  return `<div><b>${esc(p.title)}</b><br>${chs||"No chapter tests yet"}<br>${g.ex?`<b>Final exam:</b> best ${+g.ex.best||0}% ${g.ex.pass?'<span class="ok">passed</span>':"not passed"} · ${+g.ex.att||0} attempt(s) · ${esc(g.ex.date||"")}`:"Final exam not taken"}</div>`}).join("")||"<div>No tests taken yet.</div>"}</div></td></tr>`;
+ $("mgCsv").hidden=!MG.rows.length;$("mgCsv2").hidden=!MG.rows.length;
+ $("mgBody").innerHTML=`<div class="tiles"><div class="tile"><b>${MG.rows.length}</b><span>staff with results</span></div><div class="tile"><b>${act7}</b><span>active in last 7 days</span></div><div class="tile"><b>${exams}</b><span>final exams passed</span></div><div class="tile"><b>${avg}%</b><span>average progress</span></div></div>
+ <div class="mgf"><input id="mgQ" type="search" placeholder="Search name or Staff ID" value="${esc(f.q)}"><select id="mgProg"><option value="">All programmes</option>${P.map(p=>`<option value="${esc(p.id)}" ${f.prog===p.id?"selected":""}>${p.no} · ${esc(p.title)}</option>`).join("")}</select><select id="mgPos"><option value="">All positions</option>${poss.map(x=>`<option ${f.pos===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+ ${MG.rows.length?`<div class="tw"><table class="rt"><thead><tr><th>Name</th><th>Staff ID</th><th>Position</th>${P.map(p=>`<th title="${esc(p.title)}">${p.no} · ${esc(p.tag)}</th>`).join("")}<th>Overall</th><th>Last active</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr class="p" data-id="${esc(r._id)}"><td><b>${esc(r.nm||"—")}</b></td><td>${esc(r.eid||"")}</td><td>${esc(r.pos||"")}</td>${P.map(p=>cell(r,p)).join("")}<td><b>${pct(r)}%</b></td><td>${esc(String(r.updated||"").slice(0,10))}</td></tr>${MG.open===r._id?det(r):""}`).join("")||`<tr><td colspan="${P.length+5}">No staff match the filter.</td></tr>`}
+ </tbody></table></div><p style="color:var(--mut);font-size:14px">Tap a name to see chapter scores. ✓ = final exam passed (best score). Data comes from the Google Sheet. Close and reopen to refresh.</p>`
+ :`<div class="msg"><b>No staff registered yet.</b><p>Staff appear here after their first test result reaches the Google Sheet.</p></div>`}`;
+ const q=$("mgQ");if(q){q.oninput=()=>{MG.f.q=q.value;clearTimeout(MG.qt);MG.qt=setTimeout(()=>{renderMg();const n=$("mgQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  $("mgProg").onchange=e=>{MG.f.prog=e.target.value;renderMg()};$("mgPos").onchange=e=>{MG.f.pos=e.target.value;renderMg()}}
+ $("mgBody").querySelectorAll("tr.p").forEach(tr=>tr.onclick=()=>{MG.open=MG.open===tr.dataset.id?"":tr.dataset.id;renderMg()});
+}
+const cq=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+function csv(){
+ const L=[["Name","Staff ID","Position","Programme","Chapters passed","Total chapters","Final exam passed","Best final exam %","Final exam attempts","Last active"].map(cq).join(",")];
+ filtered().forEach(r=>P.forEach(p=>{const g=(r.progs||{})[p.id];if(!g)return;L.push([r.nm,r.eid,r.pos,p.title,Math.min(+g.passed||0,p.count),p.count,g.ex&&g.ex.pass?"Yes":"No",g.ex?+g.ex.best||0:"",g.ex?+g.ex.att||0:0,String(r.updated||"").slice(0,10)].map(cq).join(","))}));
+ return "\ufeff"+L.join("\r\n")}
+async function csvAttempts(){
+ const pt=Object.fromEntries(P.map(p=>[p.id,p.title]));const rows=(MG.attempts||[]).slice().sort((a,b)=>(a.t||0)-(b.t||0));
+ const L=[["Date","Name","Staff ID","Position","Programme","Chapter / exam","Attempt","Score","Max","Percent","Result","Minutes","Wrong answers"].map(cq).join(",")];
+ rows.forEach(a=>L.push([a.date,a.nm,a.eid,a.pos,pt[a.prog]||a.progTitle||a.prog,a.chTitle||a.ch,a.attempt,a.score,a.max,a.pct,a.pass?"Pass":"Retake",a.mins,String(a.wrong||"").replace(/\n/g," || ")].map(cq).join(",")));
+ return "\ufeff"+L.join("\r\n")}
+function save(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const day=()=>new Date().toISOString().slice(0,10);
+$("mgBtn").onclick=openMg;$("mgClose").onclick=closeMg;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mgv").hidden)closeMg()});
+$("mgCsv").onclick=()=>save("training-summary-"+day()+".csv",csv());
+$("mgCsv2").onclick=async()=>{const b=$("mgCsv2"),t=b.textContent;b.textContent="Preparing…";try{save("training-attempts-"+day()+".csv",await csvAttempts())}catch(e){alert("Could not download: "+(e.code||e.message))}b.textContent=t};
+/* install button */
+function showInstall(){if(window.matchMedia("(display-mode: standalone)").matches)return;const b=$("instBtn");
+ if(window.AGN&&AGN.installEvt){b.hidden=false;b.onclick=async()=>{const e=AGN.installEvt;AGN.installEvt=null;b.hidden=true;e.prompt()}}
+ else if(/iphone|ipad/i.test(navigator.userAgent)){b.hidden=false;b.onclick=()=>alert("To install: tap the Share button, then 'Add to Home Screen'.")}}
+document.addEventListener("agn-installable",showInstall);showInstall();
+</script>
+</body>
+</html>

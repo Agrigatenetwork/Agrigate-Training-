@@ -1,0 +1,30 @@
+/* Agrigate Training – modern look (shared by the home page and all programme pages). */
+:root{--r:20px;--sh:0 1px 2px #0000000d,0 8px 24px -8px #0f2a1726;--sh2:0 2px 4px #00000010,0 22px 44px -12px #0f2a1740}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 500px at 100% -10%,light-dark(#e3efe5,#13251a) 0%,transparent 60%),var(--bg)}
+header{position:relative;overflow:hidden;background:radial-gradient(70% 120% at 100% 0%,#3f8f4f 0%,transparent 60%),radial-gradient(60% 90% at 0% 100%,#e0a5262e 0%,transparent 55%),linear-gradient(160deg,#1f4d2b,#0f2a17)!important}
+header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ffffff14,transparent 65%);pointer-events:none;animation:agnFloat 12s ease-in-out infinite alternate}
+@keyframes agnFloat{to{transform:translate(-60px,-30px)}}
+header .wrap{position:relative;z-index:1}
+.clogo{border-radius:18px!important;box-shadow:0 8px 22px #0004}
+.blogo{box-shadow:0 0 0 3px var(--gold),0 12px 30px #0006!important}
+.hi,.who{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--r)!important}
+.card,.cc,.hero2,.sec .q,.how div,.tile,.tw,.msg{border-radius:var(--r)!important;box-shadow:var(--sh);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.card:hover,.cc:hover{transform:translateY(-4px)!important;box-shadow:var(--sh2)}
+.card .top{min-height:140px}
+.go span{border-radius:999px!important;padding:8px 16px!important;transition:background .2s}
+.card:hover .go span{background:var(--gold)!important;color:#14211a}
+.bar,.pb i{border-radius:999px!important}
+.bar i{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#fff))!important;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+button{border-radius:14px!important;transition:transform .1s,filter .15s,box-shadow .15s}
+button:active{transform:scale(.97)}
+button.gold,.mgb{background:linear-gradient(135deg,#f0b93a,#d99a17)!important;color:#14211a!important;box-shadow:0 6px 16px #d99a1740}
+.mgb.ghostb{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important;box-shadow:none}
+nav.top{background:color-mix(in srgb,var(--paper) 82%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.top a{border-radius:12px 12px 0 0}
+.progs a{border-radius:999px!important;transition:background .2s}
+.progs a:not(.on):hover{background:#ffffff1f}
+input,select{border-radius:14px!important}
+footer{border-radius:28px 28px 0 0}
+.agn-in .who{display:none}
+@media (prefers-reduced-motion:reduce){header::after{animation:none}.card,.cc{transition:none}}

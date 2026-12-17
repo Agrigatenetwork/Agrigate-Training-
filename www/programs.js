@@ -1,0 +1,8 @@
+/* TRAINING CATALOGUE – to add a new training: put its folder (index.html + course.js) next to the others and add one line here. */
+window.PROGRAMS=[
+{id:"basics",no:1,path:"basics/index.html",title:"Feed Mill Basics",sub:"How a feed mill works – raw materials, grinding, batching, mixing, pelleting, cooling and hygiene, with the science behind each step.",unit:"Modules",count:11,accent:"#4fb3a9",who:"Everyone – start here",tag:"Foundation"},
+{id:"ops",no:2,path:"ops/index.html",title:"Agrigate Feed Mill Operating Training",sub:"Our Thika plant line by line – plant layout, real settings, operation, maintenance, troubleshooting, QC, safety and planning.",unit:"Chapters",count:17,accent:"#e0a526",who:"Operators, helpers, supervisors",tag:"Our plant"},
+{id:"sop",no:3,path:"sop/index.html",title:"Feed Operation SOP Training",sub:"AGN-FM-SOP-002 to 012 step by step – weighing, platform scale, hammer mill, mixer, boiler, pellet mill, cooler, crumbler, shifter, bagging and pallet jack.",unit:"SOPs",count:11,accent:"#c0392b",who:"Every machine operator",tag:"SOP"},
+{id:"qa",no:4,path:"qa/index.html",title:"Feed Quality Standards",sub:"AGN-QA-STD-001 – finished-feed specification for our 7 products, process settings, and the QC check plan: what to check, where, how often, who, and the action when out of spec.",unit:"Chapters",count:10,accent:"#7a4fb3",who:"Operators, lab, packing supervisors",tag:"Quality"},
+{id:"safety",no:5,path:"safety/index.html",title:"Safety, HACCP & Housekeeping",sub:"Kenyan safety law (OSHA 2007), machine and lock-out safety, dust and fire, PPE and first aid, housekeeping and 5S, pest control, HACCP and feed law.",unit:"Chapters",count:10,accent:"#2f6f9f",who:"Everyone – all staff",tag:"Safety & HACCP"}
+];

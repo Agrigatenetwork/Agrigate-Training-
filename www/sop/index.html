@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agrigate Network Kenya – Training</title>
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4d2b">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: modern e-learning for mill operators – confident, visual, practical
+   IDEA: a training studio: every chapter opens on a playable animated lesson, like a video
+   PICTURE: 16:9 lesson player with animated scenes (flows, gauges, photos, checklists)
+   COLOUR and TYPE: forest green ground + course accent; Barlow Condensed headings, Barlow body
+   LAYOUT: masthead with learner card, course grid with progress, chapter = player + tabs + test */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f5,#0c1410);--paper:light-dark(#ffffff,#121d17);--ink:light-dark(#14211a,#e8f0ea);--mut:light-dark(#5a6d61,#9db1a4);--line:light-dark(#dbe4dd,#24342a);--g:#1f4d2b;--gd:#163b20;--gt:light-dark(#1f4d2b,#8fd19e);--g2:light-dark(#e8f0ea,#18261d);--gold:#e0a526;--gold2:light-dark(#fff4d9,#2c2410);--ac:var(--gold);--red:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px;margin:18px 0 6px;color:var(--gt)}
+a{color:var(--gt)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:radial-gradient(120% 140% at 100% 0%,#2a6a3a 0%,var(--g) 45%,var(--gd) 100%);color:#f3f7f2;padding:22px 0 20px}
+.mast{display:flex;gap:16px;align-items:center}.mt{flex:1}
+.clogo{width:76px;height:76px;border-radius:14px;background:#fff;padding:4px;flex:none;object-fit:contain}
+.blogo{width:110px;height:110px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--gold)}
+header .k{font:700 14px "Barlow Condensed";color:var(--gold);letter-spacing:.02em}
+header p{color:#cfe0d3;margin:6px 0 0;max-width:68ch}
+.progs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.progs a{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:20px;padding:6px 12px;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.progs a.on{background:var(--gold);color:#14211a;border-color:var(--gold)}
+.who{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;background:#0f2d17cc;border-radius:14px;padding:12px}
+.who label{font-size:13px;color:#cfe0d3;display:block;margin-bottom:3px}
+input,select,button{font:16px Barlow,sans-serif}
+input,select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:9px 12px;background:var(--paper);color:var(--ink)}
+.who input,.who select{background:#fff;color:#14211a;border:0}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.gold{background:var(--gold);color:#14211a}
+nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.top a{flex:none;padding:12px;color:var(--mut);text-decoration:none;font:600 16px Barlow;border-bottom:3px solid transparent;min-height:44px}
+nav.top a.on{color:var(--ink);border-color:var(--ac)}
+main{padding:24px 0 48px}
+.hero2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.hero2 p{margin:6px 0 0;color:var(--mut)}
+.ring{display:flex;gap:14px;align-items:center}
+.ring svg{width:96px;height:96px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0;text-align:left;color:var(--ink);font-weight:400;display:flex;flex-direction:column;cursor:pointer;overflow:hidden}
+.cc:hover{border-color:var(--gt);transform:translateY(-1px)}
+.cc .th{aspect-ratio:16/8;background:linear-gradient(135deg,var(--gd),var(--g));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cc .th img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.cc .th svg{width:100%;height:100%}
+.cc .th .pl{position:absolute;width:44px;height:44px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center}
+.cc .th .pl:after{content:"";border-left:14px solid var(--g);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.cc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.cc .n{font:700 14px "Barlow Condensed";color:var(--ac)}
+.cc h3{margin:0;color:var(--ink)}
+.cc p{margin:0;color:var(--mut);font-size:15px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--g2);color:var(--gt)}
+.badge.f{background:#fde2e0;color:#8a1c12}
+/* player */
+.player{background:#0b1510;border-radius:16px;overflow:hidden;margin:14px 0 4px;box-shadow:0 10px 30px #0003}
+.stage{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,#24563a,#0f2618 70%);color:#fff}
+.sc{position:absolute;inset:0;padding:5cqw 6cqw;display:flex;flex-direction:column}
+.sc h4{font:700 4.2cqw/1.05 "Barlow Condensed";margin:0 0 2cqw;color:#fff;opacity:0;animation:up .6s forwards}
+.sc .kick{font:700 1.9cqw "Barlow Condensed";color:var(--gold);letter-spacing:.06em;opacity:0;animation:up .5s forwards}
+.cap2{position:absolute;left:0;right:0;bottom:0;padding:1.6cqw 4cqw 2cqw;background:linear-gradient(transparent,#000c 40%);font-size:2.05cqw;line-height:1.35;color:#fff;min-height:9cqw}
+.flow{display:flex;flex-wrap:wrap;gap:1.6cqw;align-items:center;margin-top:1cqw}
+.flow .b{background:#ffffff14;border:.25cqw solid #ffffff40;border-radius:1.4cqw;padding:1.4cqw 1.8cqw;font:600 2.1cqw/1.2 Barlow;opacity:0;animation:pop .5s forwards;max-width:26cqw}
+.flow .b.hl{background:var(--gold);color:#14211a;border-color:var(--gold)}
+.flow .ar{font-size:2.6cqw;color:var(--gold);opacity:0;animation:pop .4s forwards}
+.lst{list-style:none;padding:0;margin:0;display:grid;gap:1.3cqw}
+.lst li{display:flex;gap:1.6cqw;align-items:flex-start;font:500 2.35cqw/1.3 Barlow;opacity:0;animation:up .5s forwards}
+.lst li:before{content:"✓";flex:none;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--gold);color:#14211a;display:grid;place-items:center;font:700 2cqw Barlow}
+.lst.x li:before{content:"!";background:#ff7a66}
+.rd{flex:1;display:flex;align-items:center}.rd div{font:500 2.75cqw/1.45 Barlow;color:#eef5f0;background:#ffffff10;border-left:.6cqw solid var(--gold);border-radius:1cqw;padding:2.2cqw 2.6cqw;opacity:0;animation:up .7s .4s forwards}.rd b{color:var(--gold)}
+.rows{display:grid;gap:1.4cqw;margin-top:.6cqw}.rows .rw{background:#ffffff12;border-radius:1.2cqw;padding:1.3cqw 1.8cqw;opacity:0;animation:up .6s forwards}.rows .rw b{display:block;font:700 2.8cqw/1.2 "Barlow Condensed";color:var(--gold);margin-bottom:.4cqw}.rows .rw span{display:inline-block;margin-right:2.2cqw;font:500 2.25cqw/1.4 Barlow;color:#dfeee3}.rows .rw span i{font-style:normal;color:#9fc0aa}
+.nl{counter-reset:n}.nl li{counter-increment:n}.nl li:before{content:counter(n)!important}
+.big{display:flex;flex-direction:column;justify-content:center;flex:1;gap:1.4cqw}
+.big .v{font:700 10cqw/1 "Barlow Condensed";color:var(--gold);opacity:0;animation:zoom .8s .3s forwards}
+.big .f{font:600 2.8cqw Barlow;color:#dfeee3;opacity:0;animation:up .6s .9s forwards;background:#ffffff12;border-radius:1cqw;padding:1cqw 1.6cqw;align-self:flex-start}
+.big .s{font:500 2.2cqw Barlow;color:#cfe0d3;opacity:0;animation:up .6s 1.4s forwards}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;align-items:start}
+.vs>div{border-radius:1.6cqw;padding:2cqw;opacity:0;animation:up .6s forwards}
+.vs .gd{background:#2e7d3240;border:.25cqw solid #6fcf7f}.vs .bd2{background:#b4231840;border:.25cqw solid #ff8a7a;animation-delay:.5s}
+.vs b{font:700 2.8cqw "Barlow Condensed";display:block;margin-bottom:1cqw}
+.vs ul{margin:0;padding-left:2.4cqw;font-size:2.1cqw;line-height:1.35}
+.gauge{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2cqw}
+.gauge .tr{position:relative;height:5cqw;border-radius:3cqw;background:linear-gradient(90deg,#3d7bd1,#6fcf7f 35%,#6fcf7f 65%,#ff7a66)}
+.gauge .band{position:absolute;top:-1cqw;bottom:-1cqw;border:.4cqw solid #fff;border-radius:1.4cqw;opacity:0;animation:pop .6s .6s forwards}
+.gauge .nd{position:absolute;top:-2.4cqw;width:.6cqw;height:9.8cqw;background:#fff;border-radius:.3cqw;left:0;animation:sweep 2.6s .4s ease-in-out forwards}
+.gauge .lb{display:flex;justify-content:space-between;font:600 2.2cqw Barlow;color:#cfe0d3}
+.gauge .tg{font:700 4.4cqw "Barlow Condensed";color:var(--gold);opacity:0;animation:up .5s 1.2s forwards}
+.phg{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3cqw;min-height:0;margin-bottom:8.5cqw;align-items:start}
+.phg .lst li{font-size:2.1cqw}
+.pbox{position:relative;height:37cqw;opacity:0;animation:zoom .7s .2s forwards}
+.pbox img{height:100%;width:auto;max-width:54cqw;object-fit:cover;display:block;border-radius:1.4cqw;box-shadow:0 1cqw 3cqw #0007}
+.pbox .mk{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:popm .5s forwards}
+.pbox .mk i{display:block;width:3cqw;height:3cqw;border-radius:50%;background:var(--gold);border:.4cqw solid #fff;animation:pulse 1.6s infinite}
+.pbox .mk span{position:absolute;left:3.6cqw;top:50%;transform:translateY(-50%);white-space:nowrap;background:#000d;padding:.5cqw 1cqw;border-radius:.8cqw;font:600 1.8cqw Barlow}
+.pbox .mk.lf span{left:auto;right:3.6cqw}
+.ph{position:absolute;inset:0}
+.ph img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out forwards;opacity:.55}
+.ph .mk{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:pop .5s forwards}
+.ph .mk i{display:block;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 #e0a526aa;animation:pulse 1.6s infinite}
+.ph .mk span{position:absolute;left:4.2cqw;top:50%;transform:translateY(-50%);white-space:nowrap;background:#000b;padding:.6cqw 1.2cqw;border-radius:.8cqw;font:600 2cqw Barlow}
+.ph .ttl{position:absolute;left:6cqw;top:5cqw;right:6cqw}
+.figsc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#f6f8f5;border-radius:1.4cqw;padding:1.2cqw;opacity:0;animation:zoom .7s .2s forwards;margin-bottom:11cqw}
+.figsc svg{width:100%;height:100%;max-height:100%;min-height:0}
+.tsc{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2cqw}
+.tsc .lg{display:flex;gap:2cqw;align-items:center;opacity:0;animation:up .6s forwards}
+.tsc .lg img{width:9cqw;height:9cqw;border-radius:50%}
+.tsc .tt{font:700 6.4cqw/1 "Barlow Condensed";opacity:0;animation:up .7s .3s forwards;max-width:80cqw}
+.tsc .st{font:500 2.6cqw Barlow;color:#cfe0d3;opacity:0;animation:up .6s .7s forwards;max-width:76cqw}
+.ctrl{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b1510;color:#fff;flex-wrap:wrap}
+.ctrl button{background:#ffffff18;min-height:40px;padding:8px 12px}
+.ctrl button.on{background:var(--gold);color:#14211a}
+.bar{flex:1;display:flex;gap:4px;min-width:120px}
+.bar i{flex:1;height:6px;border-radius:3px;background:#ffffff30;overflow:hidden;cursor:pointer}
+.bar i b{display:block;height:100%;width:0;background:var(--gold)}
+.bar i.done b{width:100%}
+.ctrl .tm{font-size:13px;color:#cfe0d3;white-space:nowrap}
+@media(max-width:600px){.stage{aspect-ratio:4/5}}
+@container (max-width:560px){
+.sc{padding:6cqw}
+.sc h4{font-size:7cqw}.sc .kick{font-size:3.4cqw}
+.flow{gap:2.4cqw}.flow .b{font-size:4.2cqw;padding:2.2cqw 2.8cqw;max-width:80cqw}.flow .ar{font-size:4.4cqw}
+.lst{gap:2.4cqw}.lst li{font-size:4.2cqw;gap:2.4cqw}.lst li:before{width:5.6cqw;height:5.6cqw;font-size:3.6cqw}
+.big .v{font-size:15cqw}.big .f{font-size:4.4cqw}.big .s{font-size:3.8cqw}
+.vs{grid-template-columns:1fr;gap:3cqw}.vs b{font-size:4.8cqw}.vs ul{font-size:3.8cqw;padding-left:4cqw}
+.gauge .tr{height:8cqw}.gauge .nd{top:-3cqw;height:14cqw;width:1cqw}.gauge .lb{font-size:3.4cqw;flex-direction:column;gap:1cqw}.gauge .tg{font-size:7cqw}
+.phg{grid-template-columns:1fr;margin-bottom:22cqw;gap:3cqw}.phg .lst li{font-size:3.8cqw}.pbox{height:56cqw;justify-self:center}.pbox img{max-width:84cqw}
+.pbox .mk i{width:5cqw;height:5cqw}.pbox .mk span{font-size:3.2cqw;left:5.6cqw}.pbox .mk.lf span{right:5.6cqw}
+.rd div{font-size:4.3cqw}.rows .rw b{font-size:4.4cqw}.rows .rw span{font-size:3.5cqw;display:block}.rows{gap:2.2cqw}
+.cap2{font-size:3.8cqw;min-height:20cqw;padding:3cqw 5cqw}
+.tsc .tt{font-size:10cqw}.tsc .st{font-size:4.4cqw}.tsc .lg img{width:14cqw;height:14cqw}
+.figsc{margin-bottom:24cqw}
+}
+@keyframes up{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.ph .mk{animation-name:popm}@keyframes popm{from{opacity:0}to{opacity:1}}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e0a526aa}100%{box-shadow:0 0 0 2.6cqw #e0a52600}}
+@keyframes sweep{to{left:var(--to)}}
+@media(prefers-reduced-motion:reduce){.stage *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 6px;padding-bottom:4px}
+.tabs button{flex:none;background:var(--g2);color:var(--ink);font-weight:600}
+.tabs button.on{background:var(--g);color:#fff}
+.sec{max-width:820px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.sec p{margin:8px 0}
+.eq{font:600 17px Barlow,sans-serif;background:var(--gold2);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0;overflow-x:auto}
+ul,ol{padding-left:22px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--g2);padding:9px 10px;font:700 16px "Barlow Condensed"}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.kv td:last-child{text-align:right;font-weight:600}
+.fig{background:#fff;border-radius:14px;padding:10px;margin:10px 0;overflow-x:auto;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;min-width:520px;height:auto}
+.fig img{display:block;width:100%;max-width:560px;margin:auto;border-radius:10px}
+.cap{font-size:14px;color:var(--mut);margin:0 0 10px}
+.fm{fill:#e3e8e4;stroke:#14211a;stroke-width:1.5}.fk2{fill:#9aa8a0;stroke:#14211a;stroke-width:1.5}
+.fp{fill:#f2c45c;stroke:#8a6a10;stroke-width:1.2}.fs2{fill:#f6d0c8;stroke:#a3341f;stroke-width:1.5}.fs3{fill:#fff4d9;stroke:#8a6a10;stroke-width:1.2}.fa2{fill:#d3e6f6;stroke:#2f6f9f;stroke-width:1.5}
+.fo{fill:none;stroke:#14211a;stroke-width:1.6}.fop{fill:none;stroke:#c58a0b;stroke-width:3}
+.scr{fill:none;stroke:#14211a;stroke-width:5;stroke-dasharray:2 5}
+.ar{stroke:#14211a;stroke-width:2;fill:none}.ap{stroke:#c58a0b;stroke-width:3;fill:none}
+.aa{stroke:#2f7fc1;stroke-width:2.5;fill:none;stroke-dasharray:7 4}.as{stroke:#c0392b;stroke-width:2.5;fill:none;stroke-dasharray:4 3}
+.ft{font:500 14px Barlow,sans-serif;fill:#14211a;paint-order:stroke;stroke:#f6f8f5;stroke-width:4px;stroke-linejoin:round}.fh{font:700 16px "Barlow Condensed",sans-serif;fill:#14211a}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--paper)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--g2);cursor:pointer;min-height:44px}
+.opts input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:#1f4d2b}
+.opts label.ok{background:#2e7d32;color:#fff}.opts label.no{background:#b42318;color:#fff}
+.ex{margin-top:8px;color:var(--mut);font-size:15px}
+.res{background:var(--g);color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+.res b.big2{font:700 clamp(36px,6vw,52px) "Barlow Condensed";display:block}
+.res p{color:#cfe0d3;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mut)}
+.warn{background:var(--gold2);border-left:4px solid var(--red);padding:12px 14px;border-radius:8px;margin:12px 0}
+pre{white-space:pre-wrap;background:var(--g2);padding:12px;border-radius:10px;font:14px/1.5 Barlow,sans-serif;max-height:260px;overflow:auto}
+footer{background:var(--g);color:#cfe0d3;padding:20px 0;font-size:15px}footer b{color:#fff}
+.fw{display:flex;gap:16px;align-items:center}.fw>div{flex:1}.fb{border-radius:50%;width:64px;height:64px}
+.fc{width:56px;height:56px;border-radius:10px;background:#fff;padding:3px;object-fit:contain}
+@media(max-width:760px){.hero2{grid-template-columns:1fr}.blogo{width:70px;height:70px}.clogo{width:56px;height:56px}.mast{align-items:flex-start}}
+@media(max-width:460px){.blogo{display:none}.fc{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.cap2{font-size:3cqw}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="../modern.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:#14211a"/></marker></defs></svg>
+<header><div class="wrap">
+ <div class="mast"><img class="clogo" src="../img/logo-company.jpg" alt="Agrigate Network Kenya Ltd. logo" width="76" height="76"><div class="mt"><div class="k" id="kick">AGRIGATE NETWORK KENYA LTD. · FEED PRODUCTION DEPARTMENT</div><h1 id="ttl">Training</h1><p id="sub"></p></div><img class="blogo" src="../img/logo-badge.jpg" alt="Feed Production Department emblem" width="110" height="110"></div>
+ <div class="progs" id="progs"></div>
+ <div class="who">
+  <div><label for="nm">Full name</label><input id="nm" autocomplete="name" placeholder="e.g. Javan Ochieng"></div>
+  <div><label for="eid">Employee ID</label><input id="eid" placeholder="e.g. E001"></div>
+  <div><label for="pos">Position</label><select id="pos"></select></div>
+ </div>
+</div></header>
+<nav class="top"><div class="wrap" id="nav">
+ <a href="#home" data-v="home">Chapters</a><a href="#exam" data-v="exam">Final exam</a><a href="#results" data-v="results">My results</a><a href="#about" data-v="about">How it works</a>
+</div></nav>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap fw"><img src="../img/logo-badge.jpg" alt="Feed Production Department emblem" class="fb" width="64" height="64"><div><b>Feed Production Department</b><br>Agrigate Network Kenya Ltd. – Thika Feed Mill Division</div><img src="../img/logo-company.jpg" alt="Agrigate Network Kenya Ltd. logo" class="fc" width="56" height="56"></div></footer>
+<script src="../app-config.js"></script>
+<script src="../agn-app.js"></script>
+<script src="course.js"></script>
+<script>
+{
+const C=window.COURSE;
+/* LARK RESULTS FORM – paste the Lark Base form share link between the quotes (same link for all programmes). */
+const LARK_DEFAULT="";
+const LARK_FORM="";/* results go to the Google Sheet automatically */
+const PASS=0.75;
+const POSITIONS=["Pellet Mill Operator (Lead)","Control Panel Operator","Assistant Pellet Operator","Boiler Operator","Dumping / Batching Lead","Packing Lead","General Worker / Helper","Lab Assistant (QC)","Production Assistant","Store Keeper / Offloading & Delivery","Electrician / Maintenance Technician","Production Intern","Supervisor / Manager"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=$("view");
+document.documentElement.style.setProperty("--ac",C.accent||"#e0a526");
+document.title=C.title+" – Agrigate Network Kenya";
+$("ttl").textContent=C.title;$("sub").textContent=C.sub;
+$("progs").innerHTML=(C.programs||[]).map(p=>p.url?`<a href="${esc(p.url)}" class="${p.id===C.id?"on":""}" ${p.id===C.id?'aria-current="page"':''}>${esc(p.name)}</a>`:`<a class="${p.id===C.id?"on":""}" aria-current="${p.id===C.id?"page":"false"}">${esc(p.name)}</a>`).join("");
+const st={get(k,d){try{const v=localStorage.getItem("agnk-"+C.id+"-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("agnk-"+C.id+"-"+k,JSON.stringify(v))}catch(e){}},gget(k,d){try{const v=localStorage.getItem("agnk-"+k);return v?JSON.parse(v):d}catch(e){return d}},gset(k,v){try{localStorage.setItem("agnk-"+k,JSON.stringify(v))}catch(e){}}};
+let me=st.gget("me",{nm:"",eid:"",pos:""});
+let R=st.get("res",{});let seen=st.get("seen",{});
+$("pos").innerHTML=`<option value="">Select position</option>`+POSITIONS.map(p=>`<option>${esc(p)}</option>`).join("");
+$("nm").value=me.nm||"";$("eid").value=me.eid||"";$("pos").value=me.pos||"";
+["nm","eid","pos"].forEach(k=>$(k).addEventListener("input",()=>{me[k]=$(k).value.trim();st.gset("me",me)}));
+const best=id=>{const a=R[id]||[];return a.length?a.reduce((m,x)=>x.pct>m.pct?x:m,a[0]):null};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>new Date().toISOString().slice(0,10);
+const CH=C.chapters;
+
+/* ---------- animated lesson player ---------- */
+function sceneHTML(s,c){
+ const d=(i,b=.35,st=.5)=>`style="animation-delay:${(b+i*st).toFixed(2)}s"`;
+ const kick=s.k?`<div class="kick">${s.k}</div>`:"";
+ switch(s.t){
+ case"title":return `<div class="sc"><div class="tsc"><div class="lg"><img src="../img/logo-badge.jpg" alt=""><span class="kick" style="animation-delay:.1s">${esc(C.title).toUpperCase()}</span></div><div class="tt">${s.h}</div><div class="st">${s.s||""}</div></div></div>`;
+ case"flow":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="flow">${s.items.map((x,i)=>(i?`<span class="ar" ${d(i,.4,.7)}>→</span>`:"")+`<span class="b ${s.hl===i?"hl":""}" ${d(i,.5,.7)}>${x}</span>`).join("")}</div></div>`;
+ case"list":return `<div class="sc">${kick}<h4>${s.h}</h4><ul class="lst ${s.x?"x":""}">${s.items.map((x,i)=>`<li ${d(i,.6,.9)}>${x}</li>`).join("")}</ul></div>`;
+ case"big":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="big"><div class="v">${s.v}</div>${s.f?`<div class="f">${s.f}</div>`:""}${s.s?`<div class="s">${s.s}</div>`:""}</div></div>`;
+ case"vs":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="vs"><div class="gd"><b>✓ ${s.gt||"Good"}</b><ul>${s.good.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="bd2"><b>✗ ${s.bt||"Bad"}</b><ul>${s.bad.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>`;
+ case"gauge":{const span=s.max-s.min,l=(s.lo-s.min)/span*100,w=(s.hi-s.lo)/span*100,to=((s.lo+s.hi)/2-s.min)/span*100;
+  return `<div class="sc">${kick}<h4>${s.h}</h4><div class="gauge"><div class="tg">${s.tl||`Target ${s.lo}–${s.hi} ${s.u}`}</div><div class="tr"><div class="band" style="left:${l}%;width:${w}%"></div><div class="nd" style="--to:${to}%"></div></div><div class="lb"><span>${s.min} ${s.u}${s.ml?" · "+s.ml:""}</span><span>${s.max} ${s.u}${s.mh?" · "+s.mh:""}</span></div></div></div>`}
+ case"photo":return `<div class="sc">${kick}<div class="phg"><div class="pt"><h4>${s.h}</h4>${s.items?`<ul class="lst">${s.items.map((x,i)=>`<li ${d(i,1,1)}>${x}</li>`).join("")}</ul>`:""}</div><div class="pbox"><img src="${s.src||c.photo}" alt="">${(s.m||[]).map((m,i)=>`<div class="mk ${m[3]==="l"||(m[3]!=="r"&&m[0]>55)?"lf":""}" style="left:${m[0]}%;top:${m[1]}%;animation-delay:${(.8+i*1.2).toFixed(1)}s"><i></i><span>${m[2]}</span></div>`).join("")}</div></div></div>`;
+ case"fig":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="figsc">${c.fig||""}</div></div>`;
+ case"read":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="rd"><div>${s.body}</div></div></div>`;
+ case"rows":return `<div class="sc">${kick}<h4>${s.h}</h4><div class="rows">${s.rows.map((r,i)=>`<div class="rw" ${d(i,.5,1.4)}><b>${r[0]}</b>${r.slice(1).map((v,k)=>v&&v!=="–"?`<span><i>${s.head[k+1]||""}${s.head[k+1]?": ":""}</i>${v}</span>`:"").join("")}</div>`).join("")}</div></div>`;
+ case"steps":return `<div class="sc">${kick}<h4>${s.h}</h4><ul class="lst nl">${s.items.map((x,i)=>`<li ${d(i,.6,1.6)}>${x}</li>`).join("")}</ul></div>`;
+ }
+ return "";
+}
+const strip=h=>String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+const spoken=t=>strip(t).replace(/(\d)\s*[–-]\s*(\d)/g,"$1 to $2").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/±/g," plus or minus ").replace(/≈|~/g," about ").replace(/→/g,", then ").replace(/×/g," by ").replace(/÷/g," divided by ").replace(/°C/g," degrees").replace(/kWh\/t/g," kilowatt-hours per tonne").replace(/MT\/day/g," tonnes a day").replace(/t\/h/g," tonnes per hour").replace(/(\d)\s?mm\b/g,"$1 millimetres").replace(/(\d)\s?kg\b/g,"$1 kilos").replace(/(\d)\s?%/g,"$1 percent").replace(/\s+/g," ").trim();
+const WMS=440,TARGET=180000;
+const sdur=s=>Math.max(8000,strip(s.say||"").split(/\s+/).length*WMS+2600);
+function buildScenes(c){
+ const base=(c.anim||[]).slice(),cand=[];
+ const words=t=>strip(t).split(/\s+/).length;
+ (c.tabs||[]).forEach(tab=>{const tn=tab[0],K=tn.toUpperCase();
+  tab.slice(1).forEach(b=>{if(!b||!b.ty)return;const H=b.h||(tn==="Basics"?c.t:tn);
+   if(b.ty==="p")(b.d||[]).forEach(par=>{if(/<svg|class="fig"/.test(par))return;
+     let head=H,body=par;const m=par.match(/^\s*<b>([^<]{2,60})<\/b>\s*/);if(m){head=m[1].replace(/[:.]$/,"");body=par.slice(m[0].length)}
+     const sents=body.split(/(?<=[.!?])\s+(?=[A-Z<(“"0-9])/);let ch=[];
+     const push=()=>{if(ch.length){const t=ch.join(" ");cand.push({t:"read",k:K,h:head,body:t,say:t,nocap:1});ch=[]}};
+     sents.forEach(x=>{if(words(ch.join(" ")+" "+x)>60)push();ch.push(x)});push()});
+   else if(b.ty==="ol"||b.ty==="ul"){const it=b.d||[];for(let i=0;i<it.length;i+=4){const g=it.slice(i,i+4);
+     cand.push({t:b.ty==="ol"?"steps":"list",k:K,h:H+(it.length>4?` (${i/4+1})`:""),items:g,say:g.map((x,j)=>(b.ty==="ol"?`Step ${i+j+1}: `:"")+strip(x)).join(". ")+"."})}}
+   else if(b.ty==="tbl"){const rows=b.d||[],hd=b.head||[];for(let i=0;i<rows.length;i+=3){const g=rows.slice(i,i+3);
+     cand.push({t:"rows",k:K,h:H+(rows.length>3?` (${i/3+1})`:""),head:hd,rows:g,say:g.map(r=>strip(r[0])+". "+r.slice(1).map((v,k)=>v&&v!=="–"?(hd[k+1]?strip(hd[k+1])+": ":"")+strip(v):"").filter(Boolean).join(". ")).join(". ")+"."})}}
+   else if(b.ty==="warn")cand.push({t:"list",x:1,k:"SAFETY NOTE",h:tn==="Basics"?"Remember":H,items:b.d||[],say:(b.d||[]).map(strip).join(" ")});
+  })});
+ const heads=base.filter(x=>x.t!=="title"&&x.h).map(x=>x.t==="big"?`${x.h}: ${x.v}`:x.t==="gauge"?`${x.h} – ${x.tl||`${x.lo}–${x.hi} ${x.u}`}`:x.h).slice(-5);
+ const recap={t:"list",k:"RECAP",h:"What you learned",items:heads,say:"Let's recap. "+heads.map(strip).join(". ")+". Now read the tabs below and take the chapter test – you need 75 percent to pass."};
+ let out=base,tot=base.reduce((a,x)=>a+sdur(x),0)+sdur(recap);
+ for(const x of cand){const d=sdur(x);if(tot+d>TARGET+15000)continue;out.push(x);tot+=d}
+ out.push(recap);
+ return out;
+}
+function player(el,c){
+ const scenes=buildScenes(c);
+ let i=0,playing=false,timer=null,voice=st.gget("voice",false),t0=0;
+ el.innerHTML=`<div class="player"><div class="stage" id="stg" aria-live="polite"></div><div class="ctrl"><button id="pp" aria-label="Play">▶ Play</button><button id="pv" aria-label="Previous scene">⟨</button><button id="nx" aria-label="Next scene">⟩</button><div class="bar" id="bar">${scenes.map((_,j)=>`<i data-j="${j}"><b></b></i>`).join("")}</div><span class="tm" id="tm"></span><button id="vo" class="${voice?"on":""}" aria-pressed="${voice}">🔊 Voice</button></div></div>`;
+ const stg=el.querySelector("#stg"),bar=el.querySelector("#bar"),pp=el.querySelector("#pp");
+ const base=scenes.reduce((a,s)=>a+sdur(s),0),fac=Math.min(1.6,Math.max(1,TARGET/base));
+ const dur=s=>Math.round(sdur(s)*fac);
+ const total=scenes.reduce((a,s)=>a+dur(s),0);
+ el.querySelector("#tm").textContent=`${scenes.length} scenes · ${Math.max(1,Math.round(total/60000*10)/10)} min`;
+ let tok=0;
+ const next=()=>{if(i<scenes.length-1)show(i+1);else{stop();seen[c.id]=1;st.set("seen",seen)}};
+ const speak=(t,d,my)=>{try{speechSynthesis.cancel();if(voice&&t){const u=new SpeechSynthesisUtterance(spoken(t));u.lang="en-GB";u.rate=.88;const st0=Date.now();u.onend=()=>{if(my!==tok||!playing)return;clearTimeout(timer);timer=setTimeout(next,Math.max(1200,d-(Date.now()-st0)>0?Math.min(2500,d-(Date.now()-st0)):1200))};speechSynthesis.speak(u)}}catch(e){}};
+function show(j){
+  i=Math.max(0,Math.min(scenes.length-1,j));const s=scenes[i];
+  stg.innerHTML=sceneHTML(s,c)+(s.say&&!s.nocap?`<div class="cap2">${s.say}</div>`:"");
+  bar.querySelectorAll("i").forEach((b,k)=>{b.classList.toggle("done",k<i);b.querySelector("b").style.transition="none";b.querySelector("b").style.width=k<i?"100%":"0"});
+  if(playing){const b=bar.children[i].querySelector("b");requestAnimationFrame(()=>{b.style.transition=`width ${dur(s)}ms linear`;b.style.width="100%"});const my=++tok;clearTimeout(timer);speak(s.say,dur(s),my);timer=setTimeout(next,voice?dur(s)*2.2:dur(s))}
+ }
+ function play(){playing=true;pp.textContent="❚❚ Pause";pp.setAttribute("aria-label","Pause");if(i>=scenes.length-1&&bar.children[i]?.classList.contains("done"))i=0;show(i)}
+ function stop(){playing=false;tok++;clearTimeout(timer);pp.textContent="▶ Play";pp.setAttribute("aria-label","Play");try{speechSynthesis.cancel()}catch(e){}}
+ pp.onclick=()=>playing?stop():play();
+ el.querySelector("#pv").onclick=()=>show(i-1);
+ el.querySelector("#nx").onclick=()=>show(i+1);
+ bar.querySelectorAll("i").forEach(b=>b.onclick=()=>show(+b.dataset.j));
+ el.querySelector("#vo").onclick=e=>{voice=!voice;st.gset("voice",voice);e.currentTarget.classList.toggle("on",voice);e.currentTarget.setAttribute("aria-pressed",voice);if(!voice)try{speechSynthesis.cancel()}catch(e){}else if(playing)show(i)};
+ show(0);
+ return stop;
+}
+
+/* ---------- pages ---------- */
+let stopPlayer=()=>{};
+function thumb(c,i){
+ if(c.photo)return `<img src="${c.photo}" alt="">`;
+ if(c.fig)return `<div style="background:#f6f8f5;width:100%;height:100%;padding:8px;display:flex;align-items:center">${c.fig}</div>`;
+ return `<svg viewBox="0 0 160 80"><text x="80" y="54" text-anchor="middle" style="font:700 44px 'Barlow Condensed';fill:#e0a526">${i+1}</text></svg>`;
+}
+function home(){
+ const done=CH.filter(c=>best(c.id)?.pass).length,pct=Math.round(done/CH.length*100);
+ V.innerHTML=`<div class="hero2"><div><span class="badge">${CH.length} chapters · animated lessons · chapter tests</span><h2 style="margin-top:8px">${esc(C.title)}</h2><p>${C.intro||""}</p></div>
+ <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--g2)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${2*Math.PI*50*pct/100} 999"/><text x="60" y="68" text-anchor="middle" style="font:700 28px 'Barlow Condensed';fill:var(--ink)">${pct}%</text></svg><div><b>${done} of ${CH.length}</b> chapter tests passed<br><span class="note">${esc(me.nm||"Enter your name above")}</span></div></div></div>
+ <div class="grid">${CH.map((c,i)=>{const b=best(c.id);return `<button class="cc" data-go="ch-${c.id}"><div class="th">${thumb(c,i)}<span class="pl"></span></div><div class="bd"><span class="n">${C.unit||"Chapter"} ${i+1}${c.ref?" · "+c.ref:""}</span><h3>${c.t}</h3><p>${c.sub}</p><div class="row" style="gap:6px;margin-top:4px">${seen[c.id]?`<span class="badge">▶ Watched</span>`:""}${b?`<span class="badge ${b.pass?"":"f"}">Best ${Math.round(b.pct*100)}% · ${b.pass?"Passed":"Retake"}</span>`:""}</div></div></button>`}).join("")}</div>`;
+ bindGo();
+}
+function bindGo(){V.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.go}))}
+const R_={
+ p:a=>a.map(x=>x.split(/<div class='eq'>|<\/div>/).map((y,k)=>y.trim()?(k%2?`<div class="eq">${y}</div>`:`<p>${y}</p>`):"").join("")).join(""),
+ ol:a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`,
+ ul:a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`,
+ tbl:(a,h)=>`<table class="${h&&h.length>2?"stack":"kv"}">${h?`<thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead>`:""}<tbody>${a.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+ warn:a=>`<div class="warn">${R_.ul(a)}</div>`
+};
+let tab=0;
+function chapter(id){
+ const i=CH.findIndex(c=>c.id===id),c=CH[i];
+ const tabs=[...c.tabs,["Chapter test","test"]];
+ V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="ghost" data-go="home">← All chapters</button><span class="badge">${C.unit||"Chapter"} ${i+1} of ${CH.length}${c.ref?" · "+c.ref:""}</span></div>
+ <h2 style="margin-top:12px">${c.t}</h2><p class="note" style="font-size:17px;margin:6px 0 0">${c.sub}</p>
+ <div id="pl"></div><p class="cap">▶ Press Play to watch the animated lesson. Turn on 🔊 Voice to hear it read aloud.</p>
+ <div class="tabs" role="tablist">${tabs.map((t,k)=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-t="${k}">${t[0]}</button>`).join("")}</div>
+ <div class="sec" id="sec"></div>
+ <div class="row" style="justify-content:space-between;margin-top:22px">${i>0?`<button class="ghost" data-go="ch-${CH[i-1].id}">← ${CH[i-1].t}</button>`:"<span></span>"}${i<CH.length-1?`<button class="ghost" data-go="ch-${CH[i+1].id}">${CH[i+1].t} →</button>`:""}</div>`;
+ stopPlayer=player($("pl"),c);
+ bindGo();
+ V.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{tab=+b.dataset.t;V.querySelectorAll("[data-t]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});sec(c,tabs)}));
+ sec(c,tabs);
+}
+function sec(c,tabs){
+ const s=$("sec"),t=tabs[tab]||tabs[0];
+ if(t[1]==="test"){quiz(s,c.id,c.t,c.mcq);return}
+ let h="";
+ for(const blk of t.slice(1)){
+  if(blk.fig){h+=`<div class="fig">${blk.fig==="photo"?`<img src="${blk.src||c.photo}" alt="${esc(c.t)}">`:c.fig}</div><p class="cap">${blk.cap||c.cap||""}</p>`;continue}
+  if(blk.h)h+=`<h3>${blk.h}</h3>`;
+  h+=R_[blk.ty](blk.d,blk.head);
+ }
+ s.innerHTML=h;
+}
+function needMe(el){
+ if(me.nm&&me.eid&&me.pos)return false;
+ el.innerHTML=`<div class="warn"><b>Enter your full name, Employee ID and position</b> at the top of the page before taking a test. Your result is saved under this ID.</div><button id="up">Go to the top</button>`;
+ $("up").onclick=()=>{window.scrollTo({top:0});$("nm").focus()};
+ return true;
+}
+function quiz(el,id,title,qs){
+ if(needMe(el))return;
+ const set=qs.map(q=>{const o=shuffle(q[1].map((t,j)=>[t,j]));return [q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2]),q[3]]});
+ const t0=Date.now();
+ el.innerHTML=`<p>${set.length} questions · pass mark ${Math.round(PASS*100)}% · every attempt is recorded.</p><form id="qf">${set.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${String.fromCharCode(65+j)}) ${o}</span></label>`).join("")}</div></div>`).join("")}
+ <p class="note" id="miss"></p><button type="submit" class="gold">Submit answers</button></form>`;
+ $("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const ans=set.map((q,i)=>{const r=el.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
+  const blank=ans.filter(a=>a<0).length;
+  if(blank){$("miss").textContent=`${blank} question(s) not answered yet.`;el.querySelector(`[data-i="${ans.findIndex(a=>a<0)}"]`).scrollIntoView({block:"center"});return}
+  const score=ans.filter((a,i)=>a===set[i][2]).length,max=set.length,pct=score/max,mins=Math.max(1,Math.round((Date.now()-t0)/60000));
+  const wrong=set.map((q,i)=>ans[i]===q[2]?null:`Q${i+1}: ${q[0]} | chose: ${q[1][ans[i]]} | correct: ${q[1][q[2]]}`).filter(Boolean);
+  const rec={date:today(),score,max,pct,pass:pct>=PASS,mins,wrong};
+  (R[id]=R[id]||[]).push(rec);st.set("res",R);
+  el.querySelectorAll(".q").forEach((d,i)=>{const q=set[i];d.querySelectorAll("label").forEach((l,j)=>{if(j===q[2])l.classList.add("ok");else if(j===ans[i])l.classList.add("no");l.querySelector("input").disabled=true});d.insertAdjacentHTML("beforeend",`<div class="ex">${ans[i]===q[2]?"✓ Correct. ":"✗ "}${q[3]}</div>`)});
+  el.querySelector("button[type=submit]").remove();
+  el.insertAdjacentHTML("afterbegin",resultBox(title,rec,R[id].length));
+  bindSend(title,rec,R[id].length);
+  if(window.AGN&&AGN.record)AGN.record(C,id,title,rec,R[id].length);
+  el.scrollIntoView({block:"start"});
+ });
+}
+function resultText(title,rec,att){
+ return ["Agrigate Network Kenya – Training result","Program: "+C.title,"Name: "+me.nm,"Employee ID: "+me.eid,"Position: "+me.pos,"Chapter: "+title,"Date: "+rec.date,
+ `Score: ${rec.score}/${rec.max} (${Math.round(rec.pct*100)}%) – ${rec.pass?"PASS":"RETAKE"}`,"Attempt: "+att,"Time: "+rec.mins+" min",
+ rec.wrong.length?"Wrong answers:\n"+rec.wrong.join("\n"):"All answers correct"].join("\n");
+}
+function larkURL(title,rec,att){
+ if(!LARK_FORM)return "";
+ const p={"Employee ID":me.eid,"Name":me.nm,"Position":me.pos,"Program":C.title,"Chapter":title,"Date":String(rec.date).replace(/-/g,"/"),"Score":rec.score,"Max Score":rec.max,"Percent":Math.round(rec.pct*100),"Result":rec.pass?"Pass":"Retake","Attempt":att,"Minutes":rec.mins,"Wrong Answers":rec.wrong.join("\n")||"None"};
+ const mk=()=>LARK_FORM+(LARK_FORM.includes("?")?"&":"?")+Object.entries(p).map(([k,v])=>"prefill_"+encodeURIComponent(k)+"="+encodeURIComponent(v)+"&hide_"+encodeURIComponent(k)+"=1").join("&");
+ let u=mk();
+ if(u.length>15000){p["Wrong Answers"]=rec.wrong.map(w=>w.split(" | ")[0].slice(0,90)).join("\n");u=mk()}
+ if(u.length>15000){p["Wrong Answers"]="Wrong: "+rec.wrong.map(w=>w.split(":")[0]).join(", ");u=mk()}
+ return u;
+}
+function resultBox(title,rec,att){
+ const u=larkURL(title,rec,att);
+ return `<div class="res"><span>${esc(title)} · attempt ${att}</span><b class="big2">${rec.score} / ${rec.max} · ${Math.round(rec.pct*100)}%</b><p>${rec.pass?"Passed – well done.":"Below the pass mark – watch the lesson again and retake."} Time: ${rec.mins} min.</p>
+ <div class="row">${u?`<a class="send" href="${esc(u)}" target="_blank" rel="noopener"><button type="button" class="gold">Send result to Lark</button></a>`:""}<button type="button" class="ghost" style="color:#fff;border-color:#cfe0d3" id="cpy">Copy result</button><span id="cpm" class="note" style="color:#cfe0d3"></span></div>
+ ${u?"":`<p class="note" style="color:#cfe0d3">${window.AGN&&AGN.on?"Your result is saved to your training record automatically.":"Copy the result and send it to your supervisor."}</p>`}</div>`;
+}
+function bindSend(title,rec,att){
+ const txt=resultText(title,rec,att);
+ const cp=()=>{try{navigator.clipboard.writeText(txt).then(()=>{$("cpm").textContent="Copied."},()=>{$("cpm").textContent="Copy blocked – see My results."})}catch(e){}};
+ $("cpy").addEventListener("click",cp);
+ const s=V.querySelector("a.send");if(s)s.addEventListener("click",cp);
+}
+function exam(){
+ V.innerHTML=`<div class="sec" style="max-width:none"><h2>Final exam</h2><p>${C.examN||30} questions drawn at random from all chapters. Pass mark ${Math.round(PASS*100)}%.</p><div id="ex"></div></div>`;
+ const box=$("ex");if(needMe(box))return;
+ box.innerHTML=`<button class="gold" id="go">Start the final exam</button>`;
+ $("go").onclick=()=>quiz(box,"exam","Final exam",shuffle(CH.flatMap(c=>c.mcq)).slice(0,C.examN||30));
+}
+function results(){
+ const rows=[...CH.map(c=>[c.id,c.t]),["exam","Final exam"]];
+ const att=rows.flatMap(([id,t])=>(R[id]||[]).map((r,i)=>({id,t,r,n:i+1}))).sort((a,b)=>a.r.date<b.r.date?1:-1);
+ V.innerHTML=`<div class="sec" style="max-width:none"><h2>My results</h2><p class="note">${esc(me.nm||"Name not entered")} · ${esc(me.eid||"no ID")} · ${esc(me.pos||"no position")} — saved on this device.</p>
+ <table class="stack"><thead><tr><th>Chapter</th><th>Watched</th><th>Attempts</th><th>Best</th><th>Status</th></tr></thead><tbody>${rows.map(([id,t])=>{const b=best(id);return `<tr><td>${t}</td><td>${seen[id]?"✓":"–"}</td><td>${(R[id]||[]).length}</td><td>${b?Math.round(b.pct*100)+"%":"–"}</td><td>${b?(b.pass?"Passed":"Retake"):"Not taken"}</td></tr>`}).join("")}</tbody></table>
+ <h3>All attempts</h3>${att.length?att.map(a=>`<div class="q"><b>${a.t}</b> · ${a.r.date} · attempt ${a.n} · ${a.r.score}/${a.r.max} (${Math.round(a.r.pct*100)}%) ${a.r.pass?"✓":"✗"}<div class="row" style="margin-top:8px">${LARK_FORM?`<a href="${esc(larkURL(a.t,a.r,a.n))}" target="_blank" rel="noopener"><button type="button">Send to Lark</button></a>`:""}<button type="button" class="ghost" data-c="${a.id}|${a.n}">Copy</button></div></div>`).join(""):`<p>No tests taken yet.</p>`}
+ <h3>Summary to send</h3><pre id="sum"></pre></div>`;
+ $("sum").textContent=["Agrigate Network Kenya – Training summary","Program: "+C.title,"Name: "+me.nm,"Employee ID: "+me.eid,"Position: "+me.pos,"",...rows.map(([id,t])=>{const b=best(id);return `${t}: ${b?Math.round(b.pct*100)+"% "+(b.pass?"PASS":"RETAKE")+" ("+(R[id]||[]).length+" attempts)":"not taken"}`})].join("\n");
+ V.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{const [id,n]=b.dataset.c.split("|");const a=att.find(x=>x.id===id&&x.n===+n);try{navigator.clipboard.writeText(resultText(a.t,a.r,a.n)).then(()=>{b.textContent="Copied"},()=>{})}catch(e){}}));
+}
+function about(){
+ V.innerHTML=`<div class="sec"><h2>How it works</h2>
+ <h3>For workers</h3><ol><li>Sign in with your Employee ID (your name and position come from your account).</li><li>Open a chapter and press <b>▶ Play</b> to watch the animated lesson. Turn on <b>🔊 Voice</b> to hear it.</li><li>Read the tabs below the lesson for full details.</li><li>Take the chapter test (pass mark 75%). Correct answers and explanations show after submitting.</li><li>Your result is saved automatically after each test.</li><li>Finish with the final exam.</li></ol>
+ <h3>The three programs</h3><ol><li><b>Feed Mill Basics</b> – how feed mills work: the science of each process.</li><li><b>Agrigate Feed Mill Operating Training</b> – our Thika plant, line by line.</li><li><b>Feed Operation SOP Training</b> – our machine SOPs, step by step.</li></ol>
+ <p class="note">${C.note||"Figures are guide ranges – always follow machine manuals, client formulas and supervisor instructions."}</p></div>`;
+}
+function route(){
+ stopPlayer();stopPlayer=()=>{};
+ const h=location.hash.slice(1)||"home";
+ const v=h.startsWith("ch-")?"home":h;
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ if(h.startsWith("ch-")&&CH.some(c=>"ch-"+c.id===h)){tab=0;chapter(h.slice(3));window.scrollTo({top:document.querySelector("nav.top").offsetTop})}
+ else if(h==="exam")exam();else if(h==="results")results();else if(h==="about")about();else home();
+}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
