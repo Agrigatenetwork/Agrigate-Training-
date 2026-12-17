@@ -368,6 +368,7 @@ function sec(c,tabs){
 }
 function needMe(el){
  if(me.nm&&me.eid&&me.pos)return false;
+ if(window.AGN&&AGN.login){el.innerHTML=`<div class="warn"><b>Log in to take this test.</b> Enter your name and Staff ID once – your result is then saved under your Staff ID.</div><button class="gold" id="up">👤 Log in</button>`;$("up").onclick=()=>AGN.login();return true}
  el.innerHTML=`<div class="warn"><b>Enter your full name, Employee ID and position</b> at the top of the page before taking a test. Your result is saved under this ID.</div><button id="up">Go to the top</button>`;
  $("up").onclick=()=>{window.scrollTo({top:0});$("nm").focus()};
  return true;

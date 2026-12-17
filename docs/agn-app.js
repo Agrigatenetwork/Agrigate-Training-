@@ -27,7 +27,8 @@
 
   /* The name / ID / position the programme pages use come from the signed-in profile. */
   if (AGN.profile) { ls.set("agnk-me", { nm: AGN.profile.nm, eid: AGN.profile.eid, pos: AGN.profile.pos }); document.documentElement.classList.add("agn-in"); }
-  else document.documentElement.classList.add("agn-wait");
+  else { try { localStorage.removeItem("agnk-me"); } catch (e) {} }
+  document.documentElement.classList.add("agn-in");
 
   /* ---------- styles for the sign-in screen and account chip ---------- */
   var css = document.createElement("style");
@@ -52,7 +53,11 @@
     ".agn-menu{position:absolute;right:0;bottom:48px;background:#fff;color:#14211a;border-radius:16px;box-shadow:0 14px 36px #0005;padding:14px 16px;min-width:240px}" +
     ".agn-menu b{display:block;font-size:16px}.agn-menu small{color:#5a6d61;display:block;margin-bottom:6px}.agn-menu .st{font-size:13px;color:#2f7a41;margin-bottom:6px}" +
     ".agn-menu button{width:100%;border:1px solid #cdd9d0;background:#fff;border-radius:12px;padding:9px;font:600 15px Barlow,sans-serif;cursor:pointer;margin-top:6px;color:#14211a}" +
-    ".agn-saved{color:#8fd19e!important;font-weight:700}";
+    ".agn-saved{color:#8fd19e!important;font-weight:700}" +
+    ".agn-box{position:relative}.agn-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#e8f0ea;color:#1f4d2b;font-size:18px;cursor:pointer}" +
+    ".agn-chip .agn-li{background:linear-gradient(135deg,#f0b93a,#d99a17);color:#14211a;border:0;font-weight:700;padding:11px 18px}" +
+    ".agn-toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9998;background:#1f4d2b;color:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 12px 30px #0005;font:15px/1.4 Barlow,system-ui,sans-serif;text-align:center;transition:opacity .5s,transform .5s;animation:agnUp .4s}" +
+    ".agn-toast.out{opacity:0;transform:translate(-50%,-10px)}.agn-toast small{color:#cfe0d3}";
   document.head.appendChild(css);
 
   /* ---------- results store helpers ---------- */
@@ -157,8 +162,11 @@
       '<label for="agn-pos">Position</label><select id="agn-pos">' + pos + "</select>" +
       '<button class="agn-go" type="submit">Start training →</button>' +
       '<div class="agn-err" id="agn-err">' + esc(msg || "") + "</div>" +
-      '<div class="agn-tip">Use your own Staff ID – every test result is saved under it.</div></form>';
+      '<div class="agn-tip">Use your own Staff ID – every test result is saved under it.</div>' +
+      '<button type="button" class="agn-x" aria-label="Close">✕</button></form>';
     var f = ov.querySelector("form"), err = ov.querySelector("#agn-err");
+    ov.querySelector(".agn-x").onclick = hideLogin;
+    ov.onclick = function (e) { if (e.target === ov) hideLogin(); };
     f.onsubmit = function (e) {
       e.preventDefault();
       var nm = ov.querySelector("#agn-nm").value.trim().replace(/\s+/g, " "), id = ov.querySelector("#agn-id").value.trim().toUpperCase().replace(/\s+/g, ""), ps = ov.querySelector("#agn-pos").value;
@@ -173,8 +181,8 @@
       ls.set("agnk-me", { nm: AGN.profile.nm, eid: AGN.profile.eid, pos: AGN.profile.pos });
       var go = ov.querySelector(".agn-go"); go.disabled = true; go.textContent = "Loading your progress…";
       pull().then(function () {
-        if (window.COURSE || before !== ls.raw("agnk-me")) location.reload();
-        else { hideLogin(); chip(); location.reload(); }
+        sessionStorage.setItem("agn-welcome", "1");
+        location.reload();
       });
     };
   }
@@ -222,8 +230,21 @@
     });
   }
 
+  AGN.login = function () { showLogin(); };
+  function toast(html) {
+    var t = document.createElement("div"); t.className = "agn-toast"; t.innerHTML = html;
+    document.body.appendChild(t); setTimeout(function () { t.classList.add("out"); }, 4000); setTimeout(function () { t.remove(); }, 4600);
+  }
+  AGN.toast = toast;
+  function loginChip() {
+    var c = document.createElement("div"); c.className = "agn-chip";
+    c.innerHTML = '<button type="button" class="agn-li">👤 Log in</button>';
+    c.firstChild.onclick = showLogin; document.body.appendChild(c);
+  }
   function start() {
-    if (!AGN.profile) { showLogin(); return; }
+    if (!AGN.profile) { loginChip(); document.dispatchEvent(new Event("agn-ready")); return; }
+    if (sessionStorage.getItem("agn-welcome")) { sessionStorage.removeItem("agn-welcome"); toast("✓ Logged in as <b>" + esc(AGN.profile.nm) + "</b> · " + esc(AGN.profile.eid) + "<br><small>Your test results will be saved under this Staff ID.</small>"); }
+    document.dispatchEvent(new Event("agn-ready"));
     chip(); lockFields();
     AGN.flush();
     if (!sessionStorage.getItem("agn-pulled")) {

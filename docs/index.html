@@ -114,7 +114,7 @@ document.getElementById("grid").innerHTML=P.map(p=>{
  <div class="go">${passed?"Continue":"Start"} <span>Open →</span></div></div></a>`}).join("");
 document.getElementById("cnt").textContent=P.length+" programmes";
 const me=get("agnk-me")||{};
-document.getElementById("hi").innerHTML=(me.nm?`<div>Welcome, <b>${esc(me.nm)}</b>${me.pos?" · "+esc(me.pos):""}</div>`:`<div>Open a programme to start.</div>`)+
+document.getElementById("hi").innerHTML=(me.nm?`<div>✓ Logged in: <b>${esc(me.nm)}</b> · ${esc(me.eid||"")}${me.pos?" · "+esc(me.pos):""}</div>`:`<div>Browse every programme freely. <b>Log in</b> with your name and Staff ID to take tests and save your results.</div><button type="button" class="mgb" onclick="window.AGN&&AGN.login&&AGN.login()">👤 Log in</button>`)+
  `<div class="stat">${done}/${tot}<small>chapters passed</small></div><div class="stat">${P.length}<small>programmes</small></div>`;
 </script>
 <script>
