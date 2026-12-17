@@ -291,8 +291,8 @@ function buildScenes(c){
 }
 function player(el,c){
  const scenes=buildScenes(c);
- let i=0,playing=false,timer=null,voice=st.gget("voice",false),t0=0;
- el.innerHTML=`<div class="player"><div class="stage" id="stg" aria-live="polite"></div><div class="ctrl"><button id="pp" aria-label="Play">▶ Play</button><button id="pv" aria-label="Previous scene">⟨</button><button id="nx" aria-label="Next scene">⟩</button><div class="bar" id="bar">${scenes.map((_,j)=>`<i data-j="${j}"><b></b></i>`).join("")}</div><span class="tm" id="tm"></span><button id="vo" class="${voice?"on":""}" aria-pressed="${voice}">🔊 Voice</button></div></div>`;
+ let i=0,playing=false,timer=null,voice=st.gget("voice",true),t0=0;
+ el.innerHTML=`<div class="player"><div class="stage" id="stg" aria-live="polite"></div><div class="ctrl"><button id="pp" aria-label="Play">▶ Play</button><button id="pv" aria-label="Previous scene">⟨</button><button id="nx" aria-label="Next scene">⟩</button><div class="bar" id="bar">${scenes.map((_,j)=>`<i data-j="${j}"><b></b></i>`).join("")}</div><span class="tm" id="tm"></span><button id="vo" class="${voice?"on":""}" aria-pressed="${voice}">${voice?"🔊 Voice on":"🔇 Voice off"}</button></div></div>`;
  const stg=el.querySelector("#stg"),bar=el.querySelector("#bar"),pp=el.querySelector("#pp");
  const base=scenes.reduce((a,s)=>a+sdur(s),0),fac=Math.min(1.6,Math.max(1,TARGET/base));
  const dur=s=>Math.round(sdur(s)*fac);
@@ -300,7 +300,15 @@ function player(el,c){
  el.querySelector("#tm").textContent=`${scenes.length} scenes · ${Math.max(1,Math.round(total/60000*10)/10)} min`;
  let tok=0;
  const next=()=>{if(i<scenes.length-1)show(i+1);else{stop();seen[c.id]=1;st.set("seen",seen)}};
- const speak=(t,d,my)=>{try{speechSynthesis.cancel();if(voice&&t){const u=new SpeechSynthesisUtterance(spoken(t));u.lang="en-GB";u.rate=.88;const st0=Date.now();u.onend=()=>{if(my!==tok||!playing)return;clearTimeout(timer);timer=setTimeout(next,Math.max(1200,d-(Date.now()-st0)>0?Math.min(2500,d-(Date.now()-st0)):1200))};speechSynthesis.speak(u)}}catch(e){}};
+ const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+ const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));return vs.find(v=>/en[-_](KE|GB)/i.test(v.lang)&&v.localService)||vs.find(v=>/en[-_](KE|GB)/i.test(v.lang))||vs.find(v=>v.localService)||vs[0]||null}catch(e){return null}};
+ if(TTS)try{speechSynthesis.onvoiceschanged=()=>{};speechSynthesis.getVoices()}catch(e){}
+ const speak=(t,d,my)=>{if(!TTS)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();if(!(voice&&t))return;
+  const parts=spoken(t).split(/(?<=[.!?;:])\s+/).filter(Boolean),vo=pickVoice(),st0=Date.now();
+  const go=()=>{if(my!==tok)return;parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);if(vo){u.voice=vo;u.lang=vo.lang}else u.lang="en-GB";u.rate=.9;u.volume=1;
+   if(k===parts.length-1)u.onend=()=>{if(my!==tok||!playing)return;clearTimeout(timer);const left=d-(Date.now()-st0);timer=setTimeout(next,Math.max(1200,left>0?Math.min(2500,left):1200))};
+   speechSynthesis.speak(u)});try{speechSynthesis.resume()}catch(e){}};
+  if(busy)setTimeout(go,80);else go()}catch(e){}};
 function show(j){
   i=Math.max(0,Math.min(scenes.length-1,j));const s=scenes[i];
   stg.innerHTML=sceneHTML(s,c)+(s.say&&!s.nocap?`<div class="cap2">${s.say}</div>`:"");
@@ -313,7 +321,7 @@ function show(j){
  el.querySelector("#pv").onclick=()=>show(i-1);
  el.querySelector("#nx").onclick=()=>show(i+1);
  bar.querySelectorAll("i").forEach(b=>b.onclick=()=>show(+b.dataset.j));
- el.querySelector("#vo").onclick=e=>{voice=!voice;st.gset("voice",voice);e.currentTarget.classList.toggle("on",voice);e.currentTarget.setAttribute("aria-pressed",voice);if(!voice)try{speechSynthesis.cancel()}catch(e){}else if(playing)show(i)};
+ el.querySelector("#vo").onclick=e=>{voice=!voice;st.gset("voice",voice);e.currentTarget.textContent=voice?"🔊 Voice on":"🔇 Voice off";if(!TTS&&voice){alert("Voice is not supported in this browser. Open the training in Google Chrome or Safari to hear the lessons.")}e.currentTarget.classList.toggle("on",voice);e.currentTarget.setAttribute("aria-pressed",voice);if(!voice)try{speechSynthesis.cancel()}catch(e){}else if(playing)show(i)};
  show(0);
  return stop;
 }
@@ -346,7 +354,7 @@ function chapter(id){
  const tabs=[...c.tabs,["Chapter test","test"]];
  V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="ghost" data-go="home">← All chapters</button><span class="badge">${C.unit||"Chapter"} ${i+1} of ${CH.length}${c.ref?" · "+c.ref:""}</span></div>
  <h2 style="margin-top:12px">${c.t}</h2><p class="note" style="font-size:17px;margin:6px 0 0">${c.sub}</p>
- <div id="pl"></div><p class="cap">▶ Press Play to watch the animated lesson. Turn on 🔊 Voice to hear it read aloud.</p>
+ <div id="pl"></div><p class="cap">▶ Press Play to watch the animated lesson with voice. Turn your phone volume up · tap 🔊 to switch the voice on or off.</p>
  <div class="tabs" role="tablist">${tabs.map((t,k)=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-t="${k}">${t[0]}</button>`).join("")}</div>
  <div class="sec" id="sec"></div>
  <div class="row" style="justify-content:space-between;margin-top:22px">${i>0?`<button class="ghost" data-go="ch-${CH[i-1].id}">← ${CH[i-1].t}</button>`:"<span></span>"}${i<CH.length-1?`<button class="ghost" data-go="ch-${CH[i+1].id}">${CH[i+1].t} →</button>`:""}</div>`;
