@@ -322,6 +322,7 @@ function show(j){
  el.querySelector("#nx").onclick=()=>show(i+1);
  bar.querySelectorAll("i").forEach(b=>b.onclick=()=>show(+b.dataset.j));
  el.querySelector("#vo").onclick=e=>{voice=!voice;st.gset("voice",voice);e.currentTarget.textContent=voice?"🔊 Voice on":"🔇 Voice off";if(!TTS&&voice){alert("Voice is not supported in this browser. Open the training in Google Chrome or Safari to hear the lessons.")}e.currentTarget.classList.toggle("on",voice);e.currentTarget.setAttribute("aria-pressed",voice);if(!voice)try{speechSynthesis.cancel()}catch(e){}else if(playing)show(i)};
+ if(!TTS){const n=document.createElement("p");n.className="cap";n.style.cssText="background:#fff4d6;color:#6b4b00;border-radius:12px;padding:10px 12px";n.innerHTML="🔇 <b>This browser cannot play the voice.</b> Tap ⋮ (top right) → <b>Open in Chrome</b>, or open the link in Chrome / Safari.";el.appendChild(n)}
  show(0);
  return stop;
 }
