@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerates www/sw.js with the current file list and a new version. Run after every content update."""
+"""Regenerates docs/sw.js with the current file list and a new version. Run after every content update."""
 import os, sys, json, time
-www = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'www')
+www = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 files = sorted(os.path.relpath(os.path.join(d, f), www).replace(os.sep, '/')
                for d, _, fs in os.walk(www) for f in fs if f != 'sw.js' and not f.startswith('.'))
 ver = 'agn-' + time.strftime('%Y%m%d-%H%M%S')
